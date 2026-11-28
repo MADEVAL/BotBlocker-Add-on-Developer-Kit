@@ -229,3 +229,20 @@ Weak:
 Security headers add-on.
 ```
 
+## Right-to-left support
+
+The add-on UI is rendered inside the BotBlocker admin, which must work in RTL
+locales (`ar`, `he_IL`). Follow the core rules:
+
+- Use logical CSS properties: `margin-inline-start`, `padding-inline-end`,
+  `inset-inline-start`, `text-align: start`, `float: inline-start`,
+  `border-inline-start`.
+- Do not add a separate `-rtl.css` for the add-on; one file must serve both
+  directions.
+- Wrap technical strings (IP, CIDR, IPv6, ASN, user agent, paths, code, hashes,
+  version numbers) in `.bbcs-ltr` so they stay readable left to right.
+- Check the add-on settings view with an RTL locale: columns, toggles, icons and
+  tables must mirror, and nothing may be clipped at mobile widths.
+- Directional glyphs (arrows, chevrons) are the only physical values that stay;
+  mirror them with a class or an inline SVG, not by flipping the text.
+
