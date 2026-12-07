@@ -6,7 +6,7 @@ Manual, template, validator, AI instruction pack for third-party BotBlocker Secu
 
 ## Baseline
 
-- BotBlocker Security: `1.7.5+` | WordPress: `5.9+` (tested to `7.1`) | PHP: `7.4+` | Add-on API v2 (`bbcs-addon.json`)
+- BotBlocker Security: `1.7.5+` | WordPress: `5.9+` (tested to `7.2`) | PHP: `7.4+` | Add-on API v2 (`bbcs-addon.json`)
 
 `1.7.5` = minimum BotBlocker for Add-on API v2; third-party add-ons target `1.7.5+`.
 

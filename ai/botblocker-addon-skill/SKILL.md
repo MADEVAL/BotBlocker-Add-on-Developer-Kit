@@ -40,7 +40,7 @@ Firewall. It protects production traffic through request checks, rules, CAPTCHA
 layers, logs, live monitoring, early-init protection, and add-on extensions.
 
 - Baseline: **BotBlocker Security `1.7.5`** (minimum version for the Add-on
-  API v2 system), WordPress `5.9+` (tested to `7.1`), PHP `7.4+`.
+  API v2 system), WordPress `5.9+` (tested to `7.2`), PHP `7.4+`.
 - Add-ons must extend protection, integrations, reporting, diagnostics, admin
   workflows, privacy notices, or safe automation **without weakening core**.
 
