@@ -2,29 +2,6 @@
 
 These are known mismatches between the public add-on kit and the BotBlocker Security codebase (`1.7.5` or later, the minimum version required for the Add-on API v2 system).
 
-## Runtime static assets may be blocked
-
-BotBlocker installs add-ons into a protected uploads directory and writes `.htaccess`/`web.config` files that deny direct web access.
-
-At the same time, v2 docs and examples use `BotBlockerAddons::fileUrl()` for icons, JavaScript, CSS, and images under that runtime directory. This helper builds a URL rooted at `BotBlockerMultisite::getAddonsUrl()` with the correct slug prefix and safely-encoded relative path.
-
-Impact:
-
-- Add-on cards may not display icons.
-- Frontend/admin scripts may enqueue but fail with 403.
-- CSS/image assets may fail in some server configurations.
-
-Required follow-up:
-
-- Test asset URLs in a real WordPress install.
-- If blocked, add a BotBlocker core safe asset delivery endpoint or adjust protection rules to allow declared read-only assets while protecting PHP/data files.
-
-Kit status:
-
-- The kit documents the risk.
-- The validator checks that asset paths exist and that code uses the correct helper (`BotBlockerAddons::fileUrl`).
-- HTTP status must be tested in WordPress because it depends on server configuration.
-
 ## Pre-run traffic decision provider (system reference - NOT a gap)
 
 The v2 pre-run traffic decision provider system is fully implemented and production-ready as of BotBlocker Security 1.7.5. Add-ons that declare `traffic_decision_provider` in their features list and satisfy the `runtime.pre_run` contract are loaded by the plugin bootstrap (`botblocker-security.php`), and again in the AJAX check handler, via `BotBlockerAddons::includePreRunAddons()` before the main `BotBlocker::initialize()` cycle begins.
@@ -95,7 +72,6 @@ The following manifest fields are accepted by `BotBlockerAddons` normalization b
 | Field | Parsed by | Runtime reality |
 | --- | --- | --- |
 | `gateway.*.mutual_exclusion` | manifest only (declared by `bbcs-early-init`) | `BotBlockerAddons::normalizeGateway()` does not pass it into the gateway registry, so `BotBlockerGateway::enableGateway()` never sees it for v2 packages. Gateway mutual exclusion is supported by the API but not fed by manifests. |
-| `ui.settings_sections` | `normalizeUi()` | Stored in the addon array but no core screen reads it; core settings sections are not extendable through this field. |
 | `storage.cleanup_on_uninstall` | `normalizeStorage()` | The uninstaller reads only `storage.cache_dirs`; the flag is ignored. |
 
 Do not rely on these fields in third-party packages until core starts consuming them.

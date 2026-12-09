@@ -343,7 +343,7 @@ The `ui` field provides UI integration metadata for the admin panel and ⌘K com
 
 The palette data is read by `BotBlockerAddons::normalizeUi()` and surfaced to the admin ⌘K command palette.
 
-This field is OPTIONAL — declare it only when the add-on needs palette visibility. Note: `ui.settings_sections` (declared in some built-in manifests) is parsed but not consumed by any core screen — do not rely on it. See `known-core-contract-gaps.md`.
+This field is OPTIONAL — declare it only when the add-on needs palette visibility. `ui.settings_sections` is not part of the supported manifest contract; it is ignored. See `known-core-contract-gaps.md`.
 
 ## Storage
 
@@ -669,7 +669,7 @@ Use unique handles. Enqueue only on screens or requests that need the asset. Pas
 
 The helper accepts any safe package-relative path that exists in the runtime add-on folder, such as `assets/admin.js`, `assets/frontend.js`, or `inc/frontend.js`.
 
-Runtime asset caveat: BotBlocker installs add-ons into a protected uploads directory. In some web-server configurations, direct static asset requests under that directory may return 403. Always test declared icon, JS, CSS, and image URLs in a real WordPress install. See `known-core-contract-gaps.md`.
+Uploaded add-ons run behind the protected uploads deny rules, so `fileUrl()` returns a public `admin-ajax.php?action=bbcs_addon_asset` URL. The endpoint validates the add-on slug, keeps the resolved path inside the add-on folder and serves only static asset extensions (JS, CSS, images, fonts, source maps). Declared icon, JS, CSS and image URLs therefore work without weakening PHP execution protection.
 
 ## Validation
 
